@@ -1,9 +1,13 @@
 import Link from "next/link";
+import { DecodeText } from "@/components/decode-text";
 import { Hud } from "@/components/hud";
 import { PageShell } from "@/components/page-shell";
 import { Portrait } from "@/components/portrait";
 import { ProjectTally } from "@/components/project-tally";
+import { TypedLines } from "@/components/typed-lines";
 import { site } from "@/content/site";
+
+const typedLines = [site.role, ...site.alsoTyped];
 
 export default function DashboardPage() {
   return (
@@ -11,8 +15,12 @@ export default function DashboardPage() {
       <section className="hero">
         <div className="hero-text">
           <h1>
-            <span className="name">{site.name}</span>
-            <span className="role">{site.role}</span>
+            <span className="name">
+              <DecodeText>{site.name}</DecodeText>
+            </span>
+            <span className="role">
+              <TypedLines lines={typedLines} />
+            </span>
           </h1>
           <p className="experience">{site.experience}</p>
           <p className="lead">{site.objective}</p>

@@ -1,15 +1,27 @@
-/* Colour roles: gold = personal work, purple = company work, cyan neon = titles and things you can act on. */
+/*
+ * The theme. Change these colours and the whole site follows, including the photo
+ * backgrounds and the moving lights.
+ */
 :root {
-  --bg: #0c0e12;
-  --surface: #11161d;
-  --line: #23343d;
+  --bg: #07110c;
+  --main: #39ff88; /* titles and things you can act on */
+  --personal: #d9f99d; /* personal projects */
+  --company: #14b8a6; /* company projects */
+  --photo: #17a35c; /* behind the photos */
   --text: #f1f6f8;
-  --muted: #a3abb8;
-  --purple: #a855f7;
-  --purple-text: #c58bfb;
-  --gold: #f3bd4b;
-  --neon: #5fcbe2;
-  --glow: 0 0 1.25rem rgb(95 203 226 / 0.4);
+  --muted: #a3b3aa;
+
+  --surface: color-mix(in srgb, var(--main) 5%, var(--bg));
+  --line: color-mix(in srgb, var(--main) 22%, var(--bg));
+  /* See-through panels: the grid and the moving lights show behind them. */
+  --glass: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--main) 13%, transparent),
+    color-mix(in srgb, var(--surface) 58%, transparent) 45%
+  );
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  --company-text: color-mix(in srgb, var(--company) 72%, white);
+  --glow: 0 0 1.25rem color-mix(in srgb, var(--main) 40%, transparent);
   --display: "Orbitron Variable", system-ui, sans-serif;
   --body: "Chakra Petch", system-ui, sans-serif;
   --header: 4.5rem;
@@ -39,10 +51,22 @@ body::before {
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(rgb(95 203 226 / 0.055) 1px, transparent 1px) 0 0 / 3rem 3rem,
-    linear-gradient(90deg, rgb(95 203 226 / 0.055) 1px, transparent 1px) 0 0 / 3rem 3rem,
-    radial-gradient(50rem 32rem at 0 100%, rgb(147 51 234 / 0.16), transparent),
-    radial-gradient(50rem 32rem at 100% 0, rgb(95 203 226 / 0.1), transparent);
+    linear-gradient(color-mix(in srgb, var(--main) 5.5%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(90deg, color-mix(in srgb, var(--main) 5.5%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    radial-gradient(50rem 32rem at 0 100%, color-mix(in srgb, var(--photo) 16%, transparent), transparent),
+    radial-gradient(50rem 32rem at 100% 0, color-mix(in srgb, var(--main) 10%, transparent), transparent);
+}
+
+/* Two soft glows that drift behind the glass. */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -20%;
+  background:
+    radial-gradient(28rem 22rem at 28% 62%, color-mix(in srgb, var(--company) 20%, transparent), transparent),
+    radial-gradient(30rem 24rem at 70% 42%, color-mix(in srgb, var(--photo) 24%, transparent), transparent);
+  pointer-events: none;
 }
 
 body {
@@ -63,8 +87,8 @@ h3 {
 h1 {
   font-size: clamp(2.125rem, 6vw, 4rem);
   font-weight: 700;
-  color: var(--neon);
-  text-shadow: 0 0 1.5rem rgb(95 203 226 / 0.45);
+  color: var(--main);
+  text-shadow: 0 0 1.5rem color-mix(in srgb, var(--main) 45%, transparent);
 }
 
 h2 {
@@ -83,7 +107,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--neon);
+  outline: 2px solid var(--main);
   outline-offset: 3px;
 }
 
@@ -102,7 +126,7 @@ a {
   left: 0.75rem;
   padding: 0.6rem 1rem;
   border-radius: 0.5rem;
-  background: var(--neon);
+  background: var(--main);
   color: var(--bg);
   transform: translateY(-200%);
 }
@@ -121,14 +145,15 @@ a {
   justify-content: space-between;
   height: var(--header);
   padding-inline: max(1.25rem, calc((100% - 72rem) / 2));
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 58%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid var(--line);
   view-transition-name: site-header;
 }
 
 .brand {
   font: 800 1.25rem var(--display);
-  color: var(--neon);
+  color: var(--main);
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -155,7 +180,7 @@ a {
   inset: auto 1rem 0.3rem;
   height: 2px;
   border-radius: 1px;
-  background: var(--neon);
+  background: var(--main);
   box-shadow: var(--glow);
   transform: scaleX(0);
   transition: transform 0.35s var(--ease);
@@ -230,26 +255,26 @@ a {
 }
 
 .primary {
-  background: var(--neon);
-  color: #06181d;
+  background: var(--main);
+  color: var(--bg);
 }
 
 .primary:hover {
-  box-shadow: 0 0 1.75rem rgb(95 203 226 / 0.6);
+  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--main) 60%, transparent);
 }
 
 .secondary {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--personal);
+  color: var(--personal);
 }
 
 .secondary:hover {
-  background: rgb(243 189 75 / 0.12);
-  box-shadow: 0 0 1.25rem rgb(243 189 75 / 0.3);
+  background: color-mix(in srgb, var(--personal) 12%, transparent);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--personal) 30%, transparent);
 }
 
 .text-link {
-  color: var(--neon);
+  color: var(--main);
   font-weight: 600;
   text-underline-offset: 0.3em;
 }
@@ -263,8 +288,8 @@ a {
 .chips li {
   padding: 0.25rem 0.75rem;
   border-radius: 0.4rem;
-  border: 1px solid #2c4650;
-  background: #14212a;
+  border: 1px solid color-mix(in srgb, var(--main) 28%, transparent);
+  background: color-mix(in srgb, var(--main) 9%, transparent);
   font-size: 0.9375rem;
   font-weight: 550;
 }
@@ -278,7 +303,7 @@ a {
 .todo {
   display: inline-block;
   padding: 0.15em 0.6em;
-  border: 1.5px dashed #6d7f8a;
+  border: 1.5px dashed color-mix(in srgb, var(--main) 45%, var(--bg));
   border-radius: 0.4rem;
   color: var(--muted);
   font-weight: 450;
@@ -319,9 +344,8 @@ a {
   width: 0.55em;
   height: 0.95em;
   margin-left: 0.3em;
-  background: var(--neon);
+  background: var(--main);
   vertical-align: -0.1em;
-  animation: blink 1.1s steps(2, jump-none) 6;
 }
 
 @keyframes blink {
@@ -332,7 +356,7 @@ a {
 
 .experience {
   margin: 0.75rem 0 1.25rem;
-  color: var(--gold);
+  color: var(--personal);
   font-size: 1.1875rem;
   font-weight: 600;
 }
@@ -342,7 +366,6 @@ a {
   height: auto;
 }
 
-/* The dashboard file includes its own ring and glow. */
 .hud {
   position: relative;
   justify-self: end;
@@ -351,46 +374,65 @@ a {
 
 .hud svg {
   position: absolute;
-  z-index: -1;
   inset: 0;
   overflow: visible;
   fill: none;
-  stroke: #3f9baf;
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
+.hud .hud-back {
+  z-index: -1;
+}
+
+/* Cut to the frame at the sides and bottom, and open at the top for the head. */
 .hud .portrait {
-  width: 100%;
+  width: 92%;
+  margin: 1% 4% 7%;
+  clip-path: polygon(12.3% -5%, 87.7% -5%, 87.7% 78.3%, 50% 100%, 12.3% 78.3%);
 }
 
-.hud-dial {
-  stroke-width: 9;
-  stroke-dasharray: 0.5 3.5;
+.hud-fill {
+  fill: color-mix(in srgb, var(--photo) 55%, transparent);
 }
 
-.hud-dial.major {
-  stroke: var(--neon);
-  stroke-width: 18;
-  stroke-dasharray: 0.8 29.2;
+.hud-edge {
+  stroke: var(--main);
+  stroke-width: 5;
+  filter: drop-shadow(0 0 10px var(--main));
 }
 
-.hud-arc {
-  stroke: var(--purple);
-  stroke-width: 3;
-  stroke-dasharray: 50 70;
-}
-
-.hud-circuit {
+.hud-outer {
+  stroke: color-mix(in srgb, var(--main) 35%, transparent);
   stroke-width: 2;
 }
 
-.hud-circuit circle {
-  fill: var(--neon);
-  stroke: none;
+.hud-trace {
+  stroke: var(--personal);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 41;
+  filter: drop-shadow(0 0 8px var(--personal));
+}
+
+.hud-cell {
+  fill: color-mix(in srgb, var(--company) 28%, transparent);
+  stroke: var(--company);
+  stroke-width: 2;
+}
+
+.scan {
+  display: none;
 }
 
 .portrait-profile {
   flex: none;
   width: clamp(10rem, 24vw, 17rem);
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in srgb, var(--photo) 70%, black),
+    color-mix(in srgb, var(--photo) 24%, black)
+  );
   border-radius: 0.25rem;
 }
 
@@ -400,8 +442,8 @@ a {
 }
 
 .tally-group {
-  --tone: var(--purple);
-  --tone-text: var(--purple-text);
+  --tone: var(--company);
+  --tone-text: var(--company-text);
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -411,13 +453,13 @@ a {
 }
 
 .personal {
-  --tone: var(--gold);
-  --tone-text: var(--gold);
+  --tone: var(--personal);
+  --tone-text: var(--personal);
 }
 
 .company {
-  --tone: var(--purple);
-  --tone-text: var(--purple-text);
+  --tone: var(--company);
+  --tone-text: var(--company-text);
 }
 
 .tally-blocks {
@@ -436,8 +478,11 @@ a {
   border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
   border-top: 4px solid var(--tone);
   border-radius: 0.125rem;
-  background: color-mix(in srgb, var(--tone) 24%, var(--bg));
-  box-shadow: 0 0 1rem color-mix(in srgb, var(--tone) 25%, transparent);
+  background: linear-gradient(
+    color-mix(in srgb, var(--tone) 28%, transparent),
+    color-mix(in srgb, var(--tone) 9%, transparent)
+  );
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--tone) 18%, transparent);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
@@ -507,25 +552,26 @@ a {
 }
 
 .filters a {
-  --tone: var(--neon);
-  --tone-text: var(--neon);
+  --tone: var(--main);
+  --tone-text: var(--main);
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 1.5px solid var(--line);
   border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s;
 }
 
 .filters a.personal {
-  --tone: var(--gold);
-  --tone-text: var(--gold);
+  --tone: var(--personal);
+  --tone-text: var(--personal);
 }
 
 .filters a.company {
-  --tone: var(--purple);
-  --tone-text: var(--purple-text);
+  --tone: var(--company);
+  --tone-text: var(--company-text);
 }
 
 .filters a:hover,
@@ -554,19 +600,22 @@ a {
   flex-direction: column;
   position: relative;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .card:hover {
   border-color: var(--tone);
-  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--tone) 22%, transparent);
+  box-shadow: var(--glass-edge), 0 0 1.75rem color-mix(in srgb, var(--tone) 22%, transparent);
 }
 
 /* Corner brackets, like a targeting frame */
 .card::after,
+.skill-groups::after,
+.record::after,
 .photo-frame::after {
-  --b: var(--tone, var(--neon));
+  --b: var(--tone, var(--main));
   content: "";
   position: absolute;
   inset: -1px;
@@ -597,7 +646,7 @@ a {
   background:
     linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
     linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--tone) 45%, var(--bg)), var(--bg));
+    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--tone) 42%, transparent), transparent);
 }
 
 .card-image img {
@@ -644,12 +693,26 @@ a {
 }
 
 a.card-link {
-  color: var(--neon);
+  color: var(--main);
   font-weight: 600;
   text-underline-offset: 0.3em;
 }
 
-/* Skills */
+/* Skills, and the sections on the profile page */
+.skill-groups,
+.record {
+  position: relative;
+  padding: 0.5rem clamp(1.125rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
+}
+
+.skill-groups section:first-child,
+.record section:first-child {
+  border-top: 0;
+}
+
 .skill-groups section,
 .record section {
   display: grid;
@@ -675,11 +738,11 @@ a.card-link {
 }
 
 .skill-groups section:nth-child(odd) h2 {
-  color: var(--purple-text);
+  color: var(--company-text);
 }
 
 .skill-groups section:nth-child(even) h2 {
-  color: var(--gold);
+  color: var(--personal);
 }
 
 /* Profile */
@@ -694,7 +757,7 @@ a.card-link {
 }
 
 .record h2 {
-  color: var(--gold);
+  color: var(--personal);
 }
 
 .record ul:not(.chips) {
@@ -721,6 +784,300 @@ a.card-link {
 .record .text-link {
   display: inline-block;
   margin-top: 1rem;
+}
+
+.circuit-lights {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The typed line may be empty for a moment, so hold its height. */
+.hero h1 .role {
+  min-height: 1.1em;
+}
+
+/*
+ * Motion. body.boot plays the start-up once per visit; everything else keeps running.
+ * The looping animations use the same delays with and without .boot, so nothing jumps
+ * when the start-up ends.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hud-fill {
+    animation: breathe 4.5s ease-in-out infinite;
+  }
+
+  .hud-trace {
+    animation: trace 5s linear infinite;
+  }
+
+  .hud-cell {
+    animation: breathe 3.6s ease-in-out infinite;
+  }
+
+  .hero h1 .role::after {
+    animation: blink 1.1s steps(2, jump-none) infinite;
+  }
+
+  .button.primary {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  /* A band of light crosses the project blocks and covers, one after the other. */
+  .tally-blocks span {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tally-blocks span::before,
+  .card-image::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--tone) 55%, transparent) 50%,
+      transparent 70%
+    );
+    pointer-events: none;
+    translate: -110% 0;
+    animation: sweep 6s calc(3s + var(--i, 0) * 0.22s) ease-in-out infinite;
+  }
+
+  .card-image {
+    overflow: hidden;
+  }
+
+  .card:nth-child(3n + 2) {
+    --i: 2;
+  }
+
+  .card:nth-child(3n) {
+    --i: 4;
+  }
+
+  /* Skills light up in turn. */
+  .skill-groups li {
+    animation: light-up 7s ease-in-out infinite;
+  }
+
+  .skill-groups li:nth-child(5n + 2) {
+    animation-delay: 1.4s;
+  }
+  .skill-groups li:nth-child(5n + 3) {
+    animation-delay: 2.8s;
+  }
+  .skill-groups li:nth-child(5n + 4) {
+    animation-delay: 4.2s;
+  }
+  .skill-groups li:nth-child(5n) {
+    animation-delay: 5.6s;
+  }
+
+  /* A scan line passes over the profile photo. */
+  .photo-frame {
+    overflow: hidden;
+  }
+
+  .photo-frame::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0.75rem 0.75rem auto;
+    height: 4rem;
+    border-bottom: 2px solid var(--main);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--main) 22%, transparent));
+    animation: scan-photo 6s 2s ease-in-out infinite backwards;
+  }
+
+  /* Lower sections arrive as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .card,
+    .skill-groups section,
+    .record section {
+      animation: arrive-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  /* Start-up */
+  .boot .scan {
+    display: block;
+    position: fixed;
+    z-index: 25;
+    inset: 0 0 auto;
+    height: 9rem;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--main) 16%, transparent) 92%, var(--main) 99%);
+    pointer-events: none;
+    translate: 0 -10rem;
+    animation: scan 1.5s ease-in both;
+  }
+
+  .boot h1 {
+    animation: switch-on 0.4s 0.15s var(--ease) both;
+  }
+
+  .boot :is(.experience, .page-head .lead, .profile-head .lead) {
+    animation: switch-on 0.45s 1.1s var(--ease) both;
+  }
+
+  .boot :is(.hero .lead, .filters) {
+    animation: switch-on 0.45s 1.3s var(--ease) both;
+  }
+
+  .boot .actions {
+    animation: switch-on 0.45s 1.5s var(--ease) both;
+  }
+
+  .boot :is(.tally-label, .skill-strip) {
+    animation: switch-on 0.45s 2.2s var(--ease) both;
+  }
+
+  .boot .portrait {
+    animation: reveal 1.3s 0.35s var(--ease) both;
+  }
+
+  .boot .hud .portrait {
+    animation-name: reveal-hexagon;
+  }
+
+  .boot .hud svg {
+    animation: power 0.7s 0.3s both;
+  }
+
+  .boot .tally-blocks span {
+    animation: power 0.55s calc(1.5s + var(--i) * 0.13s) both;
+  }
+
+  .boot :is(.card, .skill-groups section, .record section) {
+    animation: power 0.55s calc(1.4s + var(--i, 0) * 0.07s) both;
+    animation-timeline: auto;
+  }
+}
+
+@keyframes drift {
+  from {
+    translate: -9% -6%;
+  }
+  to {
+    translate: 9% 7%;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes trace {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 1.75rem color-mix(in srgb, var(--main) 60%, transparent);
+  }
+}
+@keyframes sweep {
+  0%,
+  55% {
+    translate: -110% 0;
+  }
+  85%,
+  100% {
+    translate: 110% 0;
+  }
+}
+@keyframes light-up {
+  0%,
+  22%,
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+  10% {
+    color: var(--main);
+    text-shadow: 0 0 1rem color-mix(in srgb, var(--main) 60%, transparent);
+  }
+}
+@keyframes scan-photo {
+  0% {
+    opacity: 0;
+    translate: 0 -4rem;
+  }
+  10%,
+  50% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    translate: 0 22rem;
+  }
+}
+@keyframes arrive-up {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+@keyframes scan {
+  to {
+    translate: 0 100vh;
+  }
+}
+@keyframes switch-on {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(2.2) saturate(0);
+  }
+  to {
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+@keyframes reveal-hexagon {
+  from {
+    clip-path: polygon(12.3% -5%, 87.7% -5%, 87.7% -5%, 50% -5%, 12.3% -5%);
+    filter: brightness(2.2) saturate(0);
+  }
+}
+@keyframes power {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(2.4);
+  }
+  35% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.8);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
 }
 
 /* Page transitions */
@@ -784,6 +1141,8 @@ a.card-link {
   .site-header {
     position: static;
     height: 3.75rem;
+    /* A filter here would pin the bottom menu to the header instead of the screen. */
+    backdrop-filter: none;
     view-transition-name: none;
   }
 
@@ -794,7 +1153,8 @@ a.card-link {
     gap: 0;
     margin-right: 0;
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
     border-top: 1px solid var(--line);
     view-transition-name: site-header;
   }

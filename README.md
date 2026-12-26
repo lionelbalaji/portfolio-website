@@ -22,7 +22,8 @@ npm run placeholders   # lists what is still missing
 ```
 
 - **Project images:** put the file in `public/projects/` and set `image` to `"/projects/your-file.png"`. Company projects without an image show a title cover.
-- **Photos:** replace `public/dashboard-photo.webp` and `public/profile-photo.webp`, or change `photos` in the content file.
+- **Photos:** replace `public/dashboard-cutout.webp` and `public/profile-cutout.webp`, or change `photos` in the content file.
+- **Colours:** the theme is the list of variables at the top of `app/globals.css`. Everything else is mixed from them.
 - **Counts:** the project counts come from the project list, so they update by themselves.
 
 Everything in the content file is visible to everyone, on the site and in this repository.

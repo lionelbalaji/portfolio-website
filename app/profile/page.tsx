@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
+import { DecodeText } from "@/components/decode-text";
 import { PageShell } from "@/components/page-shell";
 import { Portrait } from "@/components/portrait";
 import { ProjectTally } from "@/components/project-tally";
@@ -24,7 +25,9 @@ export default function ProfilePage() {
           <Portrait page="profile" />
         </div>
         <div>
-          <h1>{site.name}</h1>
+          <h1>
+            <DecodeText>{site.name}</DecodeText>
+          </h1>
           <p className="lead">
             {site.role} with {site.experience}
           </p>

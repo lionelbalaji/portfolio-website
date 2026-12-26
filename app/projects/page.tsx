@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
+import { DecodeText } from "@/components/decode-text";
 import { PageShell } from "@/components/page-shell";
 import { ProjectCard } from "@/components/project-card";
 import { site } from "@/content/site";
@@ -21,7 +22,9 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
   return (
     <PageShell>
       <div className="page-head">
-        <h1>Projects</h1>
+        <h1>
+          <DecodeText>Projects</DecodeText>
+        </h1>
         <p className="lead">
           {personalProjects.length} I built solo, and {companyProjects.length} I worked on as a
           company developer.
