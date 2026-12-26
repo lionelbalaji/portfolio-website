@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import "@fontsource-variable/bricolage-grotesque/wdth.css";
-import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/outfit";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { site } from "@/content/site";

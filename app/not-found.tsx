@@ -5,7 +5,7 @@ export default function NotFound() {
   return (
     <PageShell>
       <div className="page-head">
-        <h1>Page not found</h1>
+        <h1 className="tri">Page not found</h1>
         <p className="lead">This address does not match any page on the site.</p>
         <div className="actions">
           <Link className="button primary" href="/">

@@ -24,7 +24,7 @@ export default function ProfilePage() {
       <section className="profile-head">
         <Portrait page="profile" />
         <div>
-          <h1>{site.name}</h1>
+          <h1 className="tri">{site.name}</h1>
           <p className="lead">
             {site.role} with {site.yearsOfExperience} years of experience
           </p>

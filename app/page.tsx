@@ -13,8 +13,8 @@ export default function DashboardPage() {
       <section className="hero">
         <div className="hero-text">
           <h1>
-            {site.name}
-            <span>{site.role}</span>
+            <span className="tri">{site.name}</span>
+            <span className="role">{site.role}</span>
           </h1>
           <p className="experience">{site.yearsOfExperience} years of experience</p>
           <p className="lead">{site.objective}</p>
