@@ -374,59 +374,55 @@ a {
 
 .hud svg {
   position: absolute;
-  z-index: -1;
   inset: 0;
   overflow: visible;
   fill: none;
-  stroke: color-mix(in srgb, var(--main) 66%, var(--bg));
+  stroke-linejoin: round;
+  pointer-events: none;
 }
 
-/* The cutout sits on a disc of the photo colour, inside a ring of the three accents. */
+.hud .hud-back {
+  z-index: -1;
+}
+
+/* Cut to the frame at the sides and bottom, and open at the top for the head. */
 .hud .portrait {
-  width: 85.4%;
-  margin: 7.3%;
-  padding: 1.1%;
-  border-radius: 50%;
-  background:
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--photo) 70%, black),
-      color-mix(in srgb, var(--photo) 24%, black) 68.6%,
-      transparent 69%
-    ),
-    conic-gradient(var(--main), var(--company), var(--personal), var(--main));
-  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--main) 45%, transparent);
+  width: 92%;
+  margin: 1% 4% 7%;
+  clip-path: polygon(12.3% -5%, 87.7% -5%, 87.7% 78.3%, 50% 100%, 12.3% 78.3%);
 }
 
-.hud-dial {
-  stroke-width: 9;
-  stroke-dasharray: 0.5 3.5;
+.hud-fill {
+  fill: color-mix(in srgb, var(--photo) 55%, transparent);
 }
 
-.hud-dial.major {
+.hud-edge {
   stroke: var(--main);
-  stroke-width: 18;
-  stroke-dasharray: 0.8 29.2;
+  stroke-width: 5;
+  filter: drop-shadow(0 0 10px var(--main));
 }
 
-.hud-arc {
-  stroke: var(--company);
-  stroke-width: 3;
-  stroke-dasharray: 50 70;
-}
-
-.pulse,
-.scan {
-  display: none;
-}
-
-.hud-circuit {
+.hud-outer {
+  stroke: color-mix(in srgb, var(--main) 35%, transparent);
   stroke-width: 2;
 }
 
-.hud-circuit circle {
-  fill: var(--main);
-  stroke: none;
+.hud-trace {
+  stroke: var(--personal);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 9 41;
+  filter: drop-shadow(0 0 8px var(--personal));
+}
+
+.hud-cell {
+  fill: color-mix(in srgb, var(--company) 28%, transparent);
+  stroke: var(--company);
+  stroke-width: 2;
+}
+
+.scan {
+  display: none;
 }
 
 .portrait-profile {
@@ -810,46 +806,16 @@ a.card-link {
  * when the start-up ends.
  */
 @media (prefers-reduced-motion: no-preference) {
-  .hud svg * {
-    transform-box: view-box;
-    transform-origin: 50% 50%;
+  .hud-fill {
+    animation: breathe 4.5s ease-in-out infinite;
   }
 
-  body::after {
-    animation: drift 26s ease-in-out infinite alternate;
+  .hud-trace {
+    animation: trace 5s linear infinite;
   }
 
-  .hud-dial {
-    animation: spin 80s 1.7s linear infinite;
-  }
-
-  .hud-arc {
-    animation: spin 16s 1.8s linear infinite reverse;
-  }
-
-  .hud::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: 9%;
-    border-radius: 50%;
-    box-shadow: 0 0 3.5rem color-mix(in srgb, var(--main) 75%, transparent);
-    opacity: 0.15;
-    animation: breathe 4.5s 2s ease-in-out infinite;
-  }
-
-  .pulse {
-    display: block;
-    stroke: color-mix(in srgb, var(--main) 15%, white);
-    stroke-width: 4;
-    stroke-linecap: round;
-    stroke-dasharray: 9 200;
-    filter: drop-shadow(0 0 6px var(--main));
-    animation: run 2.6s linear infinite;
-  }
-
-  .pulse + .pulse {
-    animation-delay: -1.3s;
+  .hud-cell {
+    animation: breathe 3.6s ease-in-out infinite;
   }
 
   .hero h1 .role::after {
@@ -977,20 +943,12 @@ a.card-link {
     animation: reveal 1.3s 0.35s var(--ease) both;
   }
 
-  .boot .hud-dial {
-    animation:
-      dial 1.5s 0.2s var(--ease) both,
-      spin 80s 1.7s linear infinite;
+  .boot .hud .portrait {
+    animation-name: reveal-hexagon;
   }
 
-  .boot .hud-arc {
-    animation:
-      fade-in 0.5s 1.3s both,
-      spin 16s 1.8s linear infinite reverse;
-  }
-
-  .boot .hud-circuit {
-    animation: fade-in 0.5s 1.3s both;
+  .boot .hud svg {
+    animation: power 0.7s 0.3s both;
   }
 
   .boot .tally-blocks span {
@@ -1011,22 +969,14 @@ a.card-link {
     translate: 9% 7%;
   }
 }
-@keyframes spin {
-  to {
-    rotate: 360deg;
-  }
-}
 @keyframes breathe {
   50% {
-    opacity: 1;
+    opacity: 0.45;
   }
 }
-@keyframes run {
-  from {
-    stroke-dashoffset: 9;
-  }
+@keyframes trace {
   to {
-    stroke-dashoffset: -105;
+    stroke-dashoffset: -100;
   }
 }
 @keyframes glow {
@@ -1103,11 +1053,10 @@ a.card-link {
     filter: none;
   }
 }
-@keyframes dial {
+@keyframes reveal-hexagon {
   from {
-    opacity: 0;
-    rotate: -120deg;
-    scale: 0.8;
+    clip-path: polygon(12.3% -5%, 87.7% -5%, 87.7% -5%, 50% -5%, 12.3% -5%);
+    filter: brightness(2.2) saturate(0);
   }
 }
 @keyframes power {
