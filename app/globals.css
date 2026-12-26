@@ -498,6 +498,15 @@ a {
   color: var(--text);
 }
 
+.cover {
+  padding: 1.25rem;
+  color: var(--tone-text);
+  font: 800 clamp(1.5rem, 2.6vw, 2rem)/1.15 var(--display);
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-wrap: balance;
+}
+
 .card-body {
   overflow-x: clip;
   display: flex;

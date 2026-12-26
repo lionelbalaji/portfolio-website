@@ -21,11 +21,11 @@ All text is in [`content/site.ts`](content/site.ts). Anything written as `[Add .
 npm run placeholders   # lists what is still missing
 ```
 
-- **Project images:** put the file in `public/projects/` and set `image` to `"/projects/your-file.png"`.
+- **Project images:** put the file in `public/projects/` and set `image` to `"/projects/your-file.png"`. Company projects without an image show a title cover.
 - **Photos:** replace `public/dashboard-photo.webp` and `public/profile-photo.webp`, or change `photos` in the content file.
 - **Counts:** the project counts come from the project list, so they update by themselves.
 
-The WhatsApp number and LinkedIn link are visible to everyone, on the site and in this repository.
+Everything in the content file is visible to everyone, on the site and in this repository.
 
 ## Checks
 

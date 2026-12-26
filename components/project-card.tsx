@@ -4,7 +4,7 @@ import { isPlaceholder } from "@/lib/content";
 import { Text } from "./text";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { kind, name, summary, stack, image, link } = project;
+  const { kind, name, company, summary, stack, image, link } = project;
 
   return (
     <article className={`card ${kind}`}>
@@ -16,12 +16,18 @@ export function ProjectCard({ project }: { project: Project }) {
             fill
             sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 380px"
           />
+        ) : kind === "company" ? (
+          <span className="cover" aria-hidden="true">
+            {name.split(":")[0]}
+          </span>
         ) : (
           <span className="todo">Add screenshot</span>
         )}
       </div>
       <div className="card-body">
-        <p className="kind">{kind === "personal" ? "Personal project" : "Company project"}</p>
+        <p className="kind">
+          {kind === "personal" ? "Personal project" : `Company project${company ? ` at ${company}` : ""}`}
+        </p>
         <h2>
           <Text>{name}</Text>
         </h2>

@@ -11,10 +11,14 @@
 export type Project = {
   id: string;
   kind: "personal" | "company";
+  /** Text before a colon is the short name, used on the cover when there is no image. */
   name: string;
+  /** Company projects only. */
+  company?: string;
   summary: string;
   stack: string[];
-  /** File in /public, for example "/projects/shop.png". null shows a placeholder. */
+  /** File in /public, for example "/projects/shop.png". null shows a
+      placeholder on personal projects and a title cover on company projects. */
   image: string | null;
   /** Only personal projects show a link. */
   link?: string;
@@ -37,8 +41,6 @@ export const site = {
 
   contact: {
     linkedin: "https://linkedin.com/in/balaji-b-4674bb1a0",
-    /** Country code first, digits only, for example "919876543210". This is public. */
-    whatsapp: "[Add WhatsApp number]",
   },
 
   /** The short list on the dashboard and profile. The skills page shows everything below. */
@@ -88,6 +90,18 @@ export const site = {
   ],
 
   /** A section with no entries is hidden on the profile page. */
+  experienceHistory: [
+    {
+      title: "Full Stack Developer (Node.js / NestJS)",
+      place: "DTskill",
+      year: "January 2026 to present",
+    },
+    {
+      title: "Frontend Developer (React.js)",
+      place: "TechSubha Solution Pvt. Ltd.",
+      year: "February 2024 to December 2025",
+    },
+  ] as Credential[],
   education: [
     { title: "B.Tech, Chemical Engineering", place: "Sethu Institute of Technology", year: "2020", note: "CGPA 7.5" },
   ] as Credential[],
@@ -132,7 +146,8 @@ export const site = {
     {
       id: "company-1",
       kind: "company",
-      name: "Workflow and Order Management Platform",
+      name: "VAS: Workflow and Order Management Platform",
+      company: "DTskill",
       summary:
         "Set up the backend from scratch and built its core modules, including role-based access, a formula engine for orders and bulk import and export.",
       stack: [
@@ -144,7 +159,8 @@ export const site = {
     {
       id: "company-2",
       kind: "company",
-      name: "No-Code Workflow Builder",
+      name: "Fluence & Upflo: No-Code Workflow Builder",
+      company: "DTskill",
       summary:
         "Core backend contributor. Built the dynamic field engine, the workflow stage APIs behind a visual builder, and reporting APIs.",
       stack: [
@@ -156,7 +172,8 @@ export const site = {
     {
       id: "company-3",
       kind: "company",
-      name: "AI Learning and Assessment Platform",
+      name: "Squirrel AI: Learning and Assessment Platform",
+      company: "DTskill",
       summary:
         "Built REST APIs for question banks, datasets and student dashboards, with AI-assisted question generation.",
       stack: ["Node.js", "Express.js", "MongoDB", "OpenAI API", "AWS S3", "Docker"],
@@ -165,7 +182,8 @@ export const site = {
     {
       id: "company-4",
       kind: "company",
-      name: "Survey and Performance Analytics Dashboard",
+      name: "TRIEC: Survey and Performance Analytics Dashboard",
+      company: "DTskill",
       summary:
         "Built dashboard screens with interactive charts, report export, and OTP and email verification flows.",
       stack: ["React.js", "Material UI", "Recharts", "Axios"],
@@ -175,6 +193,7 @@ export const site = {
       id: "company-5",
       kind: "company",
       name: "Brokerage Billing Software",
+      company: "TechSubha Solution Pvt. Ltd.",
       summary:
         "Built responsive billing screens and reduced page load time by optimising rendering and API calls.",
       stack: ["React.js", "TypeScript", "Material UI"],

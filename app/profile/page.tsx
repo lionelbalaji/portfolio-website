@@ -10,6 +10,7 @@ import { site } from "@/content/site";
 export const metadata: Metadata = { title: "Profile" };
 
 const sections = [
+  { title: "Experience", entries: site.experienceHistory },
   { title: "Education", entries: site.education },
   { title: "Certifications", entries: site.certifications },
   { title: "Courses", entries: site.courses },

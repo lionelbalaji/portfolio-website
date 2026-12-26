@@ -8,7 +8,3 @@ export const companyProjects = site.projects.filter((p) => p.kind === "company")
 export const linkedinUrl = isPlaceholder(site.contact.linkedin)
   ? null
   : site.contact.linkedin;
-
-export const whatsappUrl = isPlaceholder(site.contact.whatsapp)
-  ? null
-  : `https://wa.me/${site.contact.whatsapp.replace(/\D/g, "")}`;
