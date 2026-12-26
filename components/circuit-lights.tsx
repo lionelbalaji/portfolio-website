@@ -6,8 +6,8 @@ import { isBooting, prefersStill } from "@/lib/motion";
 /** Matches the 3rem background grid in globals.css. */
 const CELL = 48;
 const TRAIL = 34;
-/** Cyan twice, so it stays the main colour beside purple and gold. */
-const COLOURS = ["95,203,226", "95,203,226", "168,85,247", "243,189,75"];
+/** Theme variables from globals.css. The main colour is listed twice, so it leads. */
+const COLOURS = ["--main", "--main", "--company", "--personal"];
 const DIRECTIONS = [
   [1, 0],
   [0, 1],
@@ -23,7 +23,7 @@ const createLight = (width: number, height: number) => ({
   direction: pick(DIRECTIONS) as readonly [number, number],
   travelled: 0,
   speed: 90 + Math.random() * 110,
-  colour: pick(COLOURS),
+  colour: getComputedStyle(document.documentElement).getPropertyValue(pick(COLOURS)),
   trail: [] as [number, number][],
 });
 
@@ -76,18 +76,21 @@ export function CircuitLights() {
         }
 
         context.lineWidth = 1.6;
+        context.strokeStyle = light.colour;
+        context.fillStyle = light.colour;
         for (let i = 1; i < light.trail.length; i++) {
-          context.strokeStyle = `rgba(${light.colour},${(i / light.trail.length) * 0.7})`;
+          context.globalAlpha = (i / light.trail.length) * 0.7;
           context.beginPath();
           context.moveTo(...light.trail[i - 1]);
           context.lineTo(...light.trail[i]);
           context.stroke();
         }
-        context.fillStyle = `rgba(${light.colour},0.25)`;
+        context.globalAlpha = 0.25;
         context.beginPath();
         context.arc(light.x, light.y, 6, 0, Math.PI * 2);
         context.fill();
-        context.fillStyle = "#e6fbff";
+        context.globalAlpha = 1;
+        context.fillStyle = "white";
         context.beginPath();
         context.arc(light.x, light.y, 1.9, 0, Math.PI * 2);
         context.fill();

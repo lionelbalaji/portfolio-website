@@ -37,10 +37,10 @@ export const site = {
   objective:
     "Full stack developer with 2+ years of experience building production web apps, from NestJS and MongoDB APIs to responsive React interfaces.",
 
-  /** Files in /public. To swap a photo, replace the file or change its path and size here. */
+  /** Cutouts with a transparent background, so the theme colours show behind them. Files in /public. To swap a photo, replace the file or change its path and size here. */
   photos: {
-    dashboard: { src: "/dashboard-photo.webp", width: 1000, height: 1000 },
-    profile: { src: "/profile-photo.webp", width: 600, height: 750 },
+    dashboard: { src: "/dashboard-cutout.webp", width: 836, height: 836 },
+    profile: { src: "/profile-cutout.webp", width: 520, height: 650 },
   },
 
   contact: {
@@ -146,7 +146,7 @@ export const site = {
       summary:
         "A responsive food delivery prototype with product listing, cart counter, delivery steps and a recipe carousel.",
       stack: ["React", "Bootstrap"],
-      image: "/projects/bala-foodi-neon.webp",
+      image: "/projects/bala-foodi-green.webp",
       link: "https://lionelbalaji.github.io/food-delivery-app-design/",
       linkLabel: "Open prototype",
     },

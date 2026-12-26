@@ -1,15 +1,20 @@
-/* Colour roles: gold = personal work, purple = company work, cyan neon = titles and things you can act on. */
+/*
+ * The theme. Change these colours and the whole site follows, including the photo
+ * backgrounds and the moving lights.
+ */
 :root {
-  --bg: #0c0e12;
-  --surface: #11161d;
-  --line: #23343d;
+  --bg: #07110c;
+  --main: #39ff88; /* titles and things you can act on */
+  --personal: #d9f99d; /* personal projects */
+  --company: #14b8a6; /* company projects */
+  --photo: #17a35c; /* behind the photos */
   --text: #f1f6f8;
-  --muted: #a3abb8;
-  --purple: #a855f7;
-  --purple-text: #c58bfb;
-  --gold: #f3bd4b;
-  --neon: #5fcbe2;
-  --glow: 0 0 1.25rem rgb(95 203 226 / 0.4);
+  --muted: #a3b3aa;
+
+  --surface: color-mix(in srgb, var(--main) 5%, var(--bg));
+  --line: color-mix(in srgb, var(--main) 22%, var(--bg));
+  --company-text: color-mix(in srgb, var(--company) 72%, white);
+  --glow: 0 0 1.25rem color-mix(in srgb, var(--main) 40%, transparent);
   --display: "Orbitron Variable", system-ui, sans-serif;
   --body: "Chakra Petch", system-ui, sans-serif;
   --header: 4.5rem;
@@ -39,10 +44,10 @@ body::before {
   z-index: -1;
   inset: 0;
   background:
-    linear-gradient(rgb(95 203 226 / 0.055) 1px, transparent 1px) 0 0 / 3rem 3rem,
-    linear-gradient(90deg, rgb(95 203 226 / 0.055) 1px, transparent 1px) 0 0 / 3rem 3rem,
-    radial-gradient(50rem 32rem at 0 100%, rgb(147 51 234 / 0.16), transparent),
-    radial-gradient(50rem 32rem at 100% 0, rgb(95 203 226 / 0.1), transparent);
+    linear-gradient(color-mix(in srgb, var(--main) 5.5%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    linear-gradient(90deg, color-mix(in srgb, var(--main) 5.5%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem,
+    radial-gradient(50rem 32rem at 0 100%, color-mix(in srgb, var(--photo) 16%, transparent), transparent),
+    radial-gradient(50rem 32rem at 100% 0, color-mix(in srgb, var(--main) 10%, transparent), transparent);
 }
 
 body {
@@ -63,8 +68,8 @@ h3 {
 h1 {
   font-size: clamp(2.125rem, 6vw, 4rem);
   font-weight: 700;
-  color: var(--neon);
-  text-shadow: 0 0 1.5rem rgb(95 203 226 / 0.45);
+  color: var(--main);
+  text-shadow: 0 0 1.5rem color-mix(in srgb, var(--main) 45%, transparent);
 }
 
 h2 {
@@ -83,7 +88,7 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--neon);
+  outline: 2px solid var(--main);
   outline-offset: 3px;
 }
 
@@ -102,7 +107,7 @@ a {
   left: 0.75rem;
   padding: 0.6rem 1rem;
   border-radius: 0.5rem;
-  background: var(--neon);
+  background: var(--main);
   color: var(--bg);
   transform: translateY(-200%);
 }
@@ -128,7 +133,7 @@ a {
 
 .brand {
   font: 800 1.25rem var(--display);
-  color: var(--neon);
+  color: var(--main);
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -155,7 +160,7 @@ a {
   inset: auto 1rem 0.3rem;
   height: 2px;
   border-radius: 1px;
-  background: var(--neon);
+  background: var(--main);
   box-shadow: var(--glow);
   transform: scaleX(0);
   transition: transform 0.35s var(--ease);
@@ -230,26 +235,26 @@ a {
 }
 
 .primary {
-  background: var(--neon);
-  color: #06181d;
+  background: var(--main);
+  color: var(--bg);
 }
 
 .primary:hover {
-  box-shadow: 0 0 1.75rem rgb(95 203 226 / 0.6);
+  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--main) 60%, transparent);
 }
 
 .secondary {
-  border-color: var(--gold);
-  color: var(--gold);
+  border-color: var(--personal);
+  color: var(--personal);
 }
 
 .secondary:hover {
-  background: rgb(243 189 75 / 0.12);
-  box-shadow: 0 0 1.25rem rgb(243 189 75 / 0.3);
+  background: color-mix(in srgb, var(--personal) 12%, transparent);
+  box-shadow: 0 0 1.25rem color-mix(in srgb, var(--personal) 30%, transparent);
 }
 
 .text-link {
-  color: var(--neon);
+  color: var(--main);
   font-weight: 600;
   text-underline-offset: 0.3em;
 }
@@ -263,8 +268,8 @@ a {
 .chips li {
   padding: 0.25rem 0.75rem;
   border-radius: 0.4rem;
-  border: 1px solid #2c4650;
-  background: #14212a;
+  border: 1px solid color-mix(in srgb, var(--main) 30%, var(--bg));
+  background: color-mix(in srgb, var(--main) 11%, var(--bg));
   font-size: 0.9375rem;
   font-weight: 550;
 }
@@ -278,7 +283,7 @@ a {
 .todo {
   display: inline-block;
   padding: 0.15em 0.6em;
-  border: 1.5px dashed #6d7f8a;
+  border: 1.5px dashed color-mix(in srgb, var(--main) 45%, var(--bg));
   border-radius: 0.4rem;
   color: var(--muted);
   font-weight: 450;
@@ -319,7 +324,7 @@ a {
   width: 0.55em;
   height: 0.95em;
   margin-left: 0.3em;
-  background: var(--neon);
+  background: var(--main);
   vertical-align: -0.1em;
 }
 
@@ -331,7 +336,7 @@ a {
 
 .experience {
   margin: 0.75rem 0 1.25rem;
-  color: var(--gold);
+  color: var(--personal);
   font-size: 1.1875rem;
   font-weight: 600;
 }
@@ -341,7 +346,6 @@ a {
   height: auto;
 }
 
-/* The dashboard file includes its own ring and glow. */
 .hud {
   position: relative;
   justify-self: end;
@@ -354,11 +358,24 @@ a {
   inset: 0;
   overflow: visible;
   fill: none;
-  stroke: #3f9baf;
+  stroke: color-mix(in srgb, var(--main) 66%, var(--bg));
 }
 
+/* The cutout sits on a disc of the photo colour, inside a ring of the three accents. */
 .hud .portrait {
-  width: 100%;
+  width: 85.4%;
+  margin: 7.3%;
+  padding: 1.1%;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--photo) 70%, black),
+      color-mix(in srgb, var(--photo) 24%, black) 68.6%,
+      transparent 69%
+    ),
+    conic-gradient(var(--main), var(--company), var(--personal), var(--main));
+  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--main) 45%, transparent);
 }
 
 .hud-dial {
@@ -367,13 +384,13 @@ a {
 }
 
 .hud-dial.major {
-  stroke: var(--neon);
+  stroke: var(--main);
   stroke-width: 18;
   stroke-dasharray: 0.8 29.2;
 }
 
 .hud-arc {
-  stroke: var(--purple);
+  stroke: var(--company);
   stroke-width: 3;
   stroke-dasharray: 50 70;
 }
@@ -388,13 +405,18 @@ a {
 }
 
 .hud-circuit circle {
-  fill: var(--neon);
+  fill: var(--main);
   stroke: none;
 }
 
 .portrait-profile {
   flex: none;
   width: clamp(10rem, 24vw, 17rem);
+  background: radial-gradient(
+    circle at 50% 40%,
+    color-mix(in srgb, var(--photo) 70%, black),
+    color-mix(in srgb, var(--photo) 24%, black)
+  );
   border-radius: 0.25rem;
 }
 
@@ -404,8 +426,8 @@ a {
 }
 
 .tally-group {
-  --tone: var(--purple);
-  --tone-text: var(--purple-text);
+  --tone: var(--company);
+  --tone-text: var(--company-text);
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -415,13 +437,13 @@ a {
 }
 
 .personal {
-  --tone: var(--gold);
-  --tone-text: var(--gold);
+  --tone: var(--personal);
+  --tone-text: var(--personal);
 }
 
 .company {
-  --tone: var(--purple);
-  --tone-text: var(--purple-text);
+  --tone: var(--company);
+  --tone-text: var(--company-text);
 }
 
 .tally-blocks {
@@ -511,8 +533,8 @@ a {
 }
 
 .filters a {
-  --tone: var(--neon);
-  --tone-text: var(--neon);
+  --tone: var(--main);
+  --tone-text: var(--main);
   min-height: 2.75rem;
   padding: 0.5rem 1.125rem;
   border: 1.5px solid var(--line);
@@ -523,13 +545,13 @@ a {
 }
 
 .filters a.personal {
-  --tone: var(--gold);
-  --tone-text: var(--gold);
+  --tone: var(--personal);
+  --tone-text: var(--personal);
 }
 
 .filters a.company {
-  --tone: var(--purple);
-  --tone-text: var(--purple-text);
+  --tone: var(--company);
+  --tone-text: var(--company-text);
 }
 
 .filters a:hover,
@@ -570,7 +592,7 @@ a {
 /* Corner brackets, like a targeting frame */
 .card::after,
 .photo-frame::after {
-  --b: var(--tone, var(--neon));
+  --b: var(--tone, var(--main));
   content: "";
   position: absolute;
   inset: -1px;
@@ -648,7 +670,7 @@ a {
 }
 
 a.card-link {
-  color: var(--neon);
+  color: var(--main);
   font-weight: 600;
   text-underline-offset: 0.3em;
 }
@@ -679,11 +701,11 @@ a.card-link {
 }
 
 .skill-groups section:nth-child(odd) h2 {
-  color: var(--purple-text);
+  color: var(--company-text);
 }
 
 .skill-groups section:nth-child(even) h2 {
-  color: var(--gold);
+  color: var(--personal);
 }
 
 /* Profile */
@@ -698,7 +720,7 @@ a.card-link {
 }
 
 .record h2 {
-  color: var(--gold);
+  color: var(--personal);
 }
 
 .record ul:not(.chips) {
@@ -766,18 +788,18 @@ a.card-link {
     z-index: -1;
     inset: 9%;
     border-radius: 50%;
-    box-shadow: 0 0 3.5rem rgb(95 203 226 / 0.75);
+    box-shadow: 0 0 3.5rem color-mix(in srgb, var(--main) 75%, transparent);
     opacity: 0.15;
     animation: breathe 4.5s 2s ease-in-out infinite;
   }
 
   .pulse {
     display: block;
-    stroke: #e6fbff;
+    stroke: color-mix(in srgb, var(--main) 15%, white);
     stroke-width: 4;
     stroke-linecap: round;
     stroke-dasharray: 9 200;
-    filter: drop-shadow(0 0 6px var(--neon));
+    filter: drop-shadow(0 0 6px var(--main));
     animation: run 2.6s linear infinite;
   }
 
@@ -857,8 +879,8 @@ a.card-link {
     z-index: 1;
     inset: 0.75rem 0.75rem auto;
     height: 4rem;
-    border-bottom: 2px solid var(--neon);
-    background: linear-gradient(transparent, rgb(95 203 226 / 0.22));
+    border-bottom: 2px solid var(--main);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--main) 22%, transparent));
     animation: scan-photo 6s 2s ease-in-out infinite backwards;
   }
 
@@ -880,7 +902,7 @@ a.card-link {
     z-index: 25;
     inset: 0 0 auto;
     height: 9rem;
-    background: linear-gradient(transparent, rgb(95 203 226 / 0.16) 92%, var(--neon) 99%);
+    background: linear-gradient(transparent, color-mix(in srgb, var(--main) 16%, transparent) 92%, var(--main) 99%);
     pointer-events: none;
     translate: 0 -10rem;
     animation: scan 1.5s ease-in both;
@@ -956,7 +978,7 @@ a.card-link {
 }
 @keyframes glow {
   50% {
-    box-shadow: 0 0 1.75rem rgb(95 203 226 / 0.6);
+    box-shadow: 0 0 1.75rem color-mix(in srgb, var(--main) 60%, transparent);
   }
 }
 @keyframes sweep {
@@ -977,8 +999,8 @@ a.card-link {
     text-shadow: none;
   }
   10% {
-    color: var(--neon);
-    text-shadow: 0 0 1rem rgb(95 203 226 / 0.6);
+    color: var(--main);
+    text-shadow: 0 0 1rem color-mix(in srgb, var(--main) 60%, transparent);
   }
 }
 @keyframes scan-photo {
