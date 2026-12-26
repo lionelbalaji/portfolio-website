@@ -13,6 +13,13 @@
 
   --surface: color-mix(in srgb, var(--main) 5%, var(--bg));
   --line: color-mix(in srgb, var(--main) 22%, var(--bg));
+  /* See-through panels: the grid and the moving lights show behind them. */
+  --glass: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--main) 13%, transparent),
+    color-mix(in srgb, var(--surface) 58%, transparent) 45%
+  );
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.09);
   --company-text: color-mix(in srgb, var(--company) 72%, white);
   --glow: 0 0 1.25rem color-mix(in srgb, var(--main) 40%, transparent);
   --display: "Orbitron Variable", system-ui, sans-serif;
@@ -48,6 +55,18 @@ body::before {
     linear-gradient(90deg, color-mix(in srgb, var(--main) 5.5%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem,
     radial-gradient(50rem 32rem at 0 100%, color-mix(in srgb, var(--photo) 16%, transparent), transparent),
     radial-gradient(50rem 32rem at 100% 0, color-mix(in srgb, var(--main) 10%, transparent), transparent);
+}
+
+/* Two soft glows that drift behind the glass. */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  inset: -20%;
+  background:
+    radial-gradient(28rem 22rem at 28% 62%, color-mix(in srgb, var(--company) 20%, transparent), transparent),
+    radial-gradient(30rem 24rem at 70% 42%, color-mix(in srgb, var(--photo) 24%, transparent), transparent);
+  pointer-events: none;
 }
 
 body {
@@ -126,7 +145,8 @@ a {
   justify-content: space-between;
   height: var(--header);
   padding-inline: max(1.25rem, calc((100% - 72rem) / 2));
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 58%, transparent);
+  backdrop-filter: blur(14px) saturate(1.4);
   border-bottom: 1px solid var(--line);
   view-transition-name: site-header;
 }
@@ -268,8 +288,8 @@ a {
 .chips li {
   padding: 0.25rem 0.75rem;
   border-radius: 0.4rem;
-  border: 1px solid color-mix(in srgb, var(--main) 30%, var(--bg));
-  background: color-mix(in srgb, var(--main) 11%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--main) 28%, transparent);
+  background: color-mix(in srgb, var(--main) 9%, transparent);
   font-size: 0.9375rem;
   font-weight: 550;
 }
@@ -462,8 +482,11 @@ a {
   border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
   border-top: 4px solid var(--tone);
   border-radius: 0.125rem;
-  background: color-mix(in srgb, var(--tone) 24%, var(--bg));
-  box-shadow: 0 0 1rem color-mix(in srgb, var(--tone) 25%, transparent);
+  background: linear-gradient(
+    color-mix(in srgb, var(--tone) 28%, transparent),
+    color-mix(in srgb, var(--tone) 9%, transparent)
+  );
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--tone) 18%, transparent);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.25;
@@ -539,6 +562,7 @@ a {
   padding: 0.5rem 1.125rem;
   border: 1.5px solid var(--line);
   border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--surface) 50%, transparent);
   font-weight: 600;
   text-decoration: none;
   transition: border-color 0.2s, background 0.2s;
@@ -580,17 +604,20 @@ a {
   flex-direction: column;
   position: relative;
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
   transition: border-color 0.25s, box-shadow 0.25s;
 }
 
 .card:hover {
   border-color: var(--tone);
-  box-shadow: 0 0 1.75rem color-mix(in srgb, var(--tone) 22%, transparent);
+  box-shadow: var(--glass-edge), 0 0 1.75rem color-mix(in srgb, var(--tone) 22%, transparent);
 }
 
 /* Corner brackets, like a targeting frame */
 .card::after,
+.skill-groups::after,
+.record::after,
 .photo-frame::after {
   --b: var(--tone, var(--main));
   content: "";
@@ -623,7 +650,7 @@ a {
   background:
     linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
     linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px) 0 0 / 1.5rem 1.5rem,
-    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--tone) 45%, var(--bg)), var(--bg));
+    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--tone) 42%, transparent), transparent);
 }
 
 .card-image img {
@@ -675,7 +702,21 @@ a.card-link {
   text-underline-offset: 0.3em;
 }
 
-/* Skills */
+/* Skills, and the sections on the profile page */
+.skill-groups,
+.record {
+  position: relative;
+  padding: 0.5rem clamp(1.125rem, 3vw, 2.25rem);
+  border: 1px solid var(--line);
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
+}
+
+.skill-groups section:first-child,
+.record section:first-child {
+  border-top: 0;
+}
+
 .skill-groups section,
 .record section {
   display: grid;
@@ -772,6 +813,10 @@ a.card-link {
   .hud svg * {
     transform-box: view-box;
     transform-origin: 50% 50%;
+  }
+
+  body::after {
+    animation: drift 26s ease-in-out infinite alternate;
   }
 
   .hud-dial {
@@ -958,6 +1003,14 @@ a.card-link {
   }
 }
 
+@keyframes drift {
+  from {
+    translate: -9% -6%;
+  }
+  to {
+    translate: 9% 7%;
+  }
+}
 @keyframes spin {
   to {
     rotate: 360deg;
@@ -1139,6 +1192,8 @@ a.card-link {
   .site-header {
     position: static;
     height: 3.75rem;
+    /* A filter here would pin the bottom menu to the header instead of the screen. */
+    backdrop-filter: none;
     view-transition-name: none;
   }
 
@@ -1149,7 +1204,8 @@ a.card-link {
     gap: 0;
     margin-right: 0;
     padding-bottom: env(safe-area-inset-bottom);
-    background: var(--surface);
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
     border-top: 1px solid var(--line);
     view-transition-name: site-header;
   }
