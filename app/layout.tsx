@@ -9,6 +9,7 @@ import "./globals.css";
 import { BootSequence } from "@/components/boot-sequence";
 import { CircuitLights } from "@/components/circuit-lights";
 import { SiteNav } from "@/components/site-nav";
+import { SwipePages } from "@/components/swipe-pages";
 import { site } from "@/content/site";
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <SiteNav />
         </header>
         {children}
+        <SwipePages />
       </body>
     </html>
   );

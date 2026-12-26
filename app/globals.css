@@ -1123,6 +1123,16 @@ a.card-link {
   animation: 0.42s var(--ease) 0.1s both arrive;
 }
 
+@keyframes slide-out {
+  to {
+    translate: var(--offset);
+  }
+}
+@keyframes slide-in {
+  from {
+    translate: var(--offset);
+  }
+}
 @keyframes leave {
   to {
     opacity: 0;
@@ -1136,8 +1146,76 @@ a.card-link {
   }
 }
 
+.swipe-hint {
+  display: none;
+}
+
 /* Phones: the menu moves to the bottom, within thumb reach */
 @media (max-width: 47.5rem) {
+  /* Sideways swipes change the page, so the browser only handles up and down. */
+  body {
+    overflow-x: clip;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .swipe-settle {
+    transition: translate 0.35s var(--ease);
+  }
+
+  /*
+   * Pages slide the full width, side by side. After a swipe, --swiped is how far the
+   * finger already moved the page, so the slide covers only what is left.
+   */
+  ::view-transition-old(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    --offset: calc(var(--swiped, 0px) - 100vw);
+  }
+
+  ::view-transition-old(.nav-back),
+  ::view-transition-new(.nav-forward) {
+    --offset: calc(100vw - var(--swiped, 0px));
+  }
+
+  ::view-transition-old(.nav-forward),
+  ::view-transition-old(.nav-back) {
+    animation: 0.36s var(--ease) both slide-out;
+  }
+
+  ::view-transition-new(.nav-forward),
+  ::view-transition-new(.nav-back) {
+    animation: 0.36s var(--ease) both slide-in;
+  }
+
+  /* The name of the next page, which slides in from the side during a swipe. */
+  .swipe-hint {
+    --pull: 0;
+    position: fixed;
+    z-index: 15;
+    top: 45%;
+    display: block;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--main);
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    box-shadow: var(--glow);
+    color: var(--main);
+    font: 600 1rem var(--display);
+    opacity: var(--pull);
+    pointer-events: none;
+    transition: opacity 0.15s;
+  }
+
+  .swipe-hint[data-side="right"] {
+    right: 0;
+    border-right: 0;
+    translate: calc((1 - var(--pull)) * 100%);
+  }
+
+  .swipe-hint[data-side="left"] {
+    left: 0;
+    border-left: 0;
+    translate: calc((var(--pull) - 1) * 100%);
+  }
+
   .site-header {
     position: static;
     height: 3.75rem;
