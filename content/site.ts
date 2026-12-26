@@ -106,7 +106,7 @@ export const site = {
       summary:
         "A responsive portfolio with live demos, GitHub links, skills and a downloadable resume.",
       stack: ["React", "Firebase Hosting"],
-      image: null,
+      image: "/projects/developer-portfolio.webp",
       link: "https://my-portfolio-15b79.web.app/",
     },
     {
@@ -115,8 +115,8 @@ export const site = {
       name: "Bala Foodi",
       summary:
         "A responsive food delivery prototype with product listing, cart counter, delivery steps and a recipe carousel.",
-      stack: ["[Add tech stack]"],
-      image: null,
+      stack: ["React", "Bootstrap"],
+      image: "/projects/bala-foodi.webp",
       link: "https://lionelbalaji.github.io/food-delivery-app-design/",
     },
     {
