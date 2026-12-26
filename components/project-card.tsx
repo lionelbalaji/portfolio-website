@@ -12,7 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
         {image ? (
           <Image
             src={image}
-            alt={`Screenshot of ${name}`}
+            alt={`Preview of ${name}`}
             fill
             sizes="(max-width: 700px) 100vw, (max-width: 1080px) 50vw, 380px"
           />

@@ -116,32 +116,32 @@ export const site = {
     {
       id: "personal-1",
       kind: "personal",
-      name: "Developer Portfolio",
+      name: "Asian Freight Solutions",
       summary:
-        "A responsive portfolio with live demos, GitHub links, skills and a downloadable resume.",
-      stack: ["React", "Firebase Hosting"],
-      image: "/projects/developer-portfolio.webp",
-      link: "https://my-portfolio-15b79.web.app/",
+        "A responsive website for a freight forwarder, covering its services, branch offices and contact details, with navigation designed for mobile.",
+      stack: ["React.js", "CSS", "Firebase Hosting"],
+      image: "/projects/asian-freight-solutions.webp",
+      link: "https://static-logistics-project.web.app/",
     },
     {
       id: "personal-2",
+      kind: "personal",
+      name: "Evenzo",
+      summary:
+        "A responsive marketing site for an event technology company, built from reusable sections for services, testimonials and FAQs.",
+      stack: ["React.js", "Material UI", "Tailwind CSS"],
+      image: "/projects/evenzo.webp",
+      link: "https://evenzo.co.in/",
+    },
+    {
+      id: "personal-3",
       kind: "personal",
       name: "Bala Foodi",
       summary:
         "A responsive food delivery prototype with product listing, cart counter, delivery steps and a recipe carousel.",
       stack: ["React", "Bootstrap"],
-      image: "/projects/bala-foodi.webp",
+      image: "/projects/bala-foodi-cover.webp",
       link: "https://lionelbalaji.github.io/food-delivery-app-design/",
-    },
-    {
-      id: "personal-3",
-      kind: "personal",
-      name: "[Add personal project 3 name]",
-      summary:
-        "[Add one or two sentences: what it does and who it is for]",
-      stack: ["[Add tech stack]"],
-      image: null,
-      link: "[Add project link]",
     },
     {
       id: "company-1",
