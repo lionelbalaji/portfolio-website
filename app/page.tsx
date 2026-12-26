@@ -3,11 +3,8 @@ import { PageShell } from "@/components/page-shell";
 import { Portrait } from "@/components/portrait";
 import { ProjectTally } from "@/components/project-tally";
 import { site } from "@/content/site";
-import { isPlaceholder } from "@/lib/content";
 
 export default function DashboardPage() {
-  const skills = site.skills.flatMap((group) => group.items).filter((item) => !isPlaceholder(item));
-
   return (
     <PageShell>
       <section className="hero">
@@ -16,7 +13,7 @@ export default function DashboardPage() {
             <span className="tri">{site.name}</span>
             <span className="role">{site.role}</span>
           </h1>
-          <p className="experience">{site.yearsOfExperience} years of experience</p>
+          <p className="experience">{site.experience}</p>
           <p className="lead">{site.objective}</p>
           <div className="actions">
             <Link className="button primary" href="/projects" transitionTypes={["nav-forward"]}>
@@ -37,7 +34,7 @@ export default function DashboardPage() {
       <section className="skill-strip" aria-labelledby="top-skills">
         <h2 id="top-skills">Skills</h2>
         <ul className="chips">
-          {skills.map((skill) => (
+          {site.topSkills.map((skill) => (
             <li key={skill}>{skill}</li>
           ))}
         </ul>

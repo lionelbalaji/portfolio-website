@@ -6,7 +6,6 @@ import { Portrait } from "@/components/portrait";
 import { ProjectTally } from "@/components/project-tally";
 import { Text } from "@/components/text";
 import { site } from "@/content/site";
-import { isPlaceholder } from "@/lib/content";
 
 export const metadata: Metadata = { title: "Profile" };
 
@@ -14,11 +13,9 @@ const sections = [
   { title: "Education", entries: site.education },
   { title: "Certifications", entries: site.certifications },
   { title: "Courses", entries: site.courses },
-];
+].filter((section) => section.entries.length > 0);
 
 export default function ProfilePage() {
-  const skills = site.skills.flatMap((group) => group.items).filter((item) => !isPlaceholder(item));
-
   return (
     <PageShell>
       <section className="profile-head">
@@ -26,7 +23,7 @@ export default function ProfilePage() {
         <div>
           <h1 className="tri">{site.name}</h1>
           <p className="lead">
-            {site.role} with {site.yearsOfExperience} years of experience
+            {site.role} with {site.experience}
           </p>
           <ContactLinks />
         </div>
@@ -45,19 +42,40 @@ export default function ProfilePage() {
                   <p>
                     <Text>{entry.place}</Text>
                   </p>
-                  <p className="year">
-                    <Text>{entry.year}</Text>
-                  </p>
+                  {entry.note && (
+                    <p>
+                      <Text>{entry.note}</Text>
+                    </p>
+                  )}
+                  {entry.year && (
+                    <p className="year">
+                      <Text>{entry.year}</Text>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
           </section>
         ))}
+        {site.achievements.length > 0 && (
+          <section>
+            <h2>Achievements</h2>
+            <ul>
+              {site.achievements.map((achievement) => (
+                <li key={achievement}>
+                  <h3>
+                    <Text>{achievement}</Text>
+                  </h3>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         <section>
           <h2>Skills</h2>
           <div>
             <ul className="chips">
-              {skills.map((skill) => (
+              {site.topSkills.map((skill) => (
                 <li key={skill}>{skill}</li>
               ))}
             </ul>

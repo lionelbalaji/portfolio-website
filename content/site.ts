@@ -20,14 +20,14 @@ export type Project = {
   link?: string;
 };
 
-export type Credential = { title: string; place: string; year: string };
+export type Credential = { title: string; place: string; year?: string; note?: string };
 
 export const site = {
-  name: "Balaji",
+  name: "Balaji B",
   role: "Full Stack Developer",
-  yearsOfExperience: 2,
+  experience: "2+ years of experience",
   objective:
-    "I build web applications end to end, from the interface people use to the server code behind it.",
+    "Full stack developer with 2+ years of experience building production web apps, from NestJS and MongoDB APIs to responsive React interfaces.",
 
   /** Files in /public. To swap a photo, replace the file or change its path and size here. */
   photos: {
@@ -36,53 +36,149 @@ export const site = {
   },
 
   contact: {
-    linkedin: "[Add LinkedIn link]",
+    linkedin: "https://linkedin.com/in/balaji-b-4674bb1a0",
     /** Country code first, digits only, for example "919876543210". This is public. */
     whatsapp: "[Add WhatsApp number]",
   },
 
-  /** Every skill that is not a placeholder also shows on the dashboard and profile. */
-  skills: [
-    {
-      group: "Frontend",
-      items: ["HTML", "CSS", "JavaScript", "[Add frontend skills]"],
-    },
-    { group: "Backend", items: ["[Add backend skills]"] },
-    { group: "Databases", items: ["[Add databases]"] },
-    { group: "Tools", items: ["[Add tools]"] },
+  /** The short list on the dashboard and profile. The skills page shows everything below. */
+  topSkills: [
+    "HTML", "CSS", "JavaScript", "TypeScript", "React.js", "Node.js", "NestJS", "MongoDB",
+    "Docker",
   ],
 
+  skills: [
+    {
+      group: "Languages",
+      items: ["JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3/SCSS"],
+    },
+    {
+      group: "Frontend",
+      items: [
+        "React.js", "Vite", "Material UI", "Tailwind CSS", "Bootstrap", "shadcn/ui",
+        "Zustand", "TanStack React Query", "React Hook Form", "React Flow", "Recharts",
+        "Axios",
+      ],
+    },
+    {
+      group: "Backend",
+      items: [
+        "Node.js", "NestJS", "Express.js", "RESTful APIs", "JWT & Microsoft SSO", "RBAC",
+        "BullMQ", "Event-driven design", "Nodemailer",
+      ],
+    },
+    {
+      group: "Databases",
+      items: ["MongoDB", "Mongoose", "Aggregation Pipelines", "Indexing", "Redis", "MySQL"],
+    },
+    {
+      group: "DevOps & Cloud",
+      items: [
+        "Docker", "Jenkins CI/CD", "Nginx", "AWS (S3, SES, Secrets Manager)", "Git",
+        "GitHub",
+      ],
+    },
+    {
+      group: "Testing & Tools",
+      items: [
+        "Jest", "React Testing Library", "Supertest", "Postman", "Jira", "Winston",
+        "ESLint", "Prettier", "Agile/Scrum",
+      ],
+    },
+  ],
+
+  /** A section with no entries is hidden on the profile page. */
   education: [
-    { title: "[Add degree]", place: "[Add college]", year: "[Add year]" },
+    { title: "B.Tech, Chemical Engineering", place: "Sethu Institute of Technology", year: "2020", note: "CGPA 7.5" },
   ] as Credential[],
   certifications: [
-    { title: "[Add certification]", place: "[Add issuer]", year: "[Add year]" },
+    { title: "Full Stack Web Development", place: "Coding Ninjas" },
+    { title: "Front-end Development", place: "Coding Ninjas" },
   ] as Credential[],
-  courses: [
-    { title: "[Add course]", place: "[Add provider]", year: "[Add year]" },
-  ] as Credential[],
+  courses: [] as Credential[],
+  achievements: ["National-level Karate fighter", "State-level Taekwondo champion"],
 
   projects: [
-    ...[1, 2, 3].map(
-      (n): Project => ({
-        id: `personal-${n}`,
-        kind: "personal",
-        name: `[Add personal project ${n} name]`,
-        summary: "[Add one or two sentences: what it does and who it is for]",
-        stack: ["[Add tech stack]"],
-        image: null,
-        link: "[Add project link]",
-      }),
-    ),
-    ...[1, 2, 3, 4, 5].map(
-      (n): Project => ({
-        id: `company-${n}`,
-        kind: "company",
-        name: `[Add company project ${n} name]`,
-        summary: "[Add one or two sentences: what it does and your part in it]",
-        stack: ["[Add tech stack]"],
-        image: null,
-      }),
-    ),
+    {
+      id: "personal-1",
+      kind: "personal",
+      name: "Developer Portfolio",
+      summary:
+        "A responsive portfolio with live demos, GitHub links, skills and a downloadable resume.",
+      stack: ["React", "Firebase Hosting"],
+      image: null,
+      link: "https://my-portfolio-15b79.web.app/",
+    },
+    {
+      id: "personal-2",
+      kind: "personal",
+      name: "Bala Foodi",
+      summary:
+        "A responsive food delivery prototype with product listing, cart counter, delivery steps and a recipe carousel.",
+      stack: ["[Add tech stack]"],
+      image: null,
+      link: "https://lionelbalaji.github.io/food-delivery-app-design/",
+    },
+    {
+      id: "personal-3",
+      kind: "personal",
+      name: "[Add personal project 3 name]",
+      summary:
+        "[Add one or two sentences: what it does and who it is for]",
+      stack: ["[Add tech stack]"],
+      image: null,
+      link: "[Add project link]",
+    },
+    {
+      id: "company-1",
+      kind: "company",
+      name: "Workflow and Order Management Platform",
+      summary:
+        "Set up the backend from scratch and built its core modules, including role-based access, a formula engine for orders and bulk import and export.",
+      stack: [
+        "NestJS", "TypeScript", "MongoDB", "Redis", "BullMQ", "AWS SES", "Docker",
+        "Jenkins", "Jest",
+      ],
+      image: null,
+    },
+    {
+      id: "company-2",
+      kind: "company",
+      name: "No-Code Workflow Builder",
+      summary:
+        "Core backend contributor. Built the dynamic field engine, the workflow stage APIs behind a visual builder, and reporting APIs.",
+      stack: [
+        "NestJS", "MongoDB", "BullMQ", "Redis", "AWS S3", "React", "React Flow", "Docker",
+        "Jenkins",
+      ],
+      image: null,
+    },
+    {
+      id: "company-3",
+      kind: "company",
+      name: "AI Learning and Assessment Platform",
+      summary:
+        "Built REST APIs for question banks, datasets and student dashboards, with AI-assisted question generation.",
+      stack: ["Node.js", "Express.js", "MongoDB", "OpenAI API", "AWS S3", "Docker"],
+      image: null,
+    },
+    {
+      id: "company-4",
+      kind: "company",
+      name: "Survey and Performance Analytics Dashboard",
+      summary:
+        "Built dashboard screens with interactive charts, report export, and OTP and email verification flows.",
+      stack: ["React.js", "Material UI", "Recharts", "Axios"],
+      image: null,
+    },
+    {
+      id: "company-5",
+      kind: "company",
+      name: "Brokerage Billing Software",
+      summary:
+        "Built responsive billing screens and reduced page load time by optimising rendering and API calls.",
+      stack: ["React.js", "TypeScript", "Material UI"],
+      image: null,
+    },
   ] as Project[],
 };
