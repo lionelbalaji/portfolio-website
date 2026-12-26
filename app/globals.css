@@ -426,29 +426,47 @@ a {
   gap: 0.375rem;
 }
 
-.tally-blocks i {
-  flex: 1;
-  height: 3.5rem;
+.tally-blocks span {
+  display: grid;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 6rem;
+  place-items: center;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  border-top: 4px solid var(--tone);
   border-radius: 0.125rem;
-  background: linear-gradient(var(--tone), color-mix(in srgb, var(--tone) 55%, var(--bg)));
-  box-shadow: 0 0 1rem color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 24%, var(--bg));
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--tone) 25%, transparent);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
   transition: transform 0.35s var(--ease);
 }
 
-.tally-group:hover i {
+@media (max-width: 64rem) {
+  .tally-blocks span {
+    padding-inline: 0.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+.tally-group:hover .tally-blocks span {
   transform: translateY(-0.375rem);
 }
 
-.tally-blocks i:nth-child(2) {
+.tally-blocks span:nth-child(2) {
   transition-delay: 0.03s;
 }
-.tally-blocks i:nth-child(3) {
+.tally-blocks span:nth-child(3) {
   transition-delay: 0.06s;
 }
-.tally-blocks i:nth-child(4) {
+.tally-blocks span:nth-child(4) {
   transition-delay: 0.09s;
 }
-.tally-blocks i:nth-child(5) {
+.tally-blocks span:nth-child(5) {
   transition-delay: 0.12s;
 }
 
@@ -813,14 +831,25 @@ a.card-link {
     order: -1;
   }
 
-  .tally-blocks i {
-    height: 2.5rem;
+  .tally,
+  .tally-blocks {
+    flex-direction: column;
   }
 
-  .tally-group {
-    grid-template-columns: 1fr;
-    gap: 0.6rem;
-    align-content: start;
+  .tally {
+    gap: 2.5rem;
+  }
+
+  /* On a narrow screen the blocks become rows, so every name fits on one line. */
+  .tally-blocks span {
+    flex: none;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border-top-width: 1px;
+    border-left: 4px solid var(--tone);
+    place-items: center start;
+    text-align: left;
   }
 
   .skill-strip .text-link {
