@@ -2,7 +2,7 @@ import Link from "next/link";
 import { companyProjects, personalProjects } from "@/lib/content";
 
 const groups = [
-  { kind: "personal", projects: personalProjects, label: "Personal projects", note: "Built by me alone" },
+  { kind: "personal", projects: personalProjects, label: "Personal projects", note: "Built solo" },
   { kind: "company", projects: companyProjects, label: "Company projects", note: "Worked on as a developer" },
 ];
 

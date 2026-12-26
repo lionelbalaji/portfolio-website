@@ -23,7 +23,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
       <div className="page-head">
         <h1>Projects</h1>
         <p className="lead">
-          {personalProjects.length} I built on my own, and {companyProjects.length} I worked on as a
+          {personalProjects.length} I built solo, and {companyProjects.length} I worked on as a
           company developer.
         </p>
       </div>

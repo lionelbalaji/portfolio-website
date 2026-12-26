@@ -26,7 +26,8 @@ export function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="card-body">
         <p className="kind">
-          {kind === "personal" ? "Personal project" : `Company project${company ? ` at ${company}` : ""}`}
+          {kind === "personal" ? "Built solo" : "Company project"}
+          {company && ` at ${company}`}
         </p>
         <h2>
           <Text>{name}</Text>

@@ -13,7 +13,7 @@ export type Project = {
   kind: "personal" | "company";
   /** Text before a colon is the short name, used on the cover when there is no image. */
   name: string;
-  /** Company projects only. */
+  /** Where the project was built, if it was built at a company. */
   company?: string;
   summary: string;
   stack: string[];
@@ -117,6 +117,7 @@ export const site = {
       id: "personal-1",
       kind: "personal",
       name: "Asian Freight Solutions",
+      company: "TechSubha",
       summary:
         "A responsive website for a freight forwarder, covering its services, branch offices and contact details, with navigation designed for mobile.",
       stack: ["React.js", "CSS", "Firebase Hosting"],
@@ -127,6 +128,7 @@ export const site = {
       id: "personal-2",
       kind: "personal",
       name: "Evenzo",
+      company: "TechSubha",
       summary:
         "A responsive marketing site for an event technology company, built from reusable sections for services, testimonials and FAQs.",
       stack: ["React.js", "Material UI", "Tailwind CSS"],
