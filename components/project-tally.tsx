@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { companyProjects, personalProjects } from "@/lib/content";
+import { companyProjects, personalProjects, shortName } from "@/lib/content";
 
 const groups = [
   { kind: "personal", projects: personalProjects, label: "Personal projects", note: "Built solo" },
   { kind: "company", projects: companyProjects, label: "Company projects", note: "Worked on as a developer" },
 ];
 
-/** One block per project, so the counts always match the project list. */
+/** One named block per project, so the counts always match the project list. */
 export function ProjectTally({ direction }: { direction: "nav-forward" | "nav-back" }) {
   return (
     <div className="tally">
@@ -18,9 +18,9 @@ export function ProjectTally({ direction }: { direction: "nav-forward" | "nav-ba
           className={`tally-group ${kind}`}
           style={{ flexGrow: projects.length }}
         >
-          <span className="tally-blocks" aria-hidden="true">
+          <span className="tally-blocks">
             {projects.map((project) => (
-              <i key={project.id} />
+              <span key={project.id}>{shortName(project.name)}</span>
             ))}
           </span>
           <span className="tally-count">{projects.length}</span>
