@@ -31,6 +31,8 @@ export type Credential = { title: string; place: string; year?: string; note?: s
 export const site = {
   name: "Balaji B",
   role: "Full Stack Developer",
+  /** The dashboard types the role, then these lines, in turn. */
+  alsoTyped: ["React.js + Node.js", "NestJS + MongoDB"],
   experience: "2+ years of experience",
   objective:
     "Full stack developer with 2+ years of experience building production web apps, from NestJS and MongoDB APIs to responsive React interfaces.",

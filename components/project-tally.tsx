@@ -1,4 +1,7 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
+import { site } from "@/content/site";
+import { CountUp } from "./count-up";
 import { companyProjects, personalProjects, shortName } from "@/lib/content";
 
 const groups = [
@@ -20,10 +23,15 @@ export function ProjectTally({ direction }: { direction: "nav-forward" | "nav-ba
         >
           <span className="tally-blocks">
             {projects.map((project) => (
-              <span key={project.id}>{shortName(project.name)}</span>
+              <span
+                key={project.id}
+                style={{ "--i": site.projects.indexOf(project) } as CSSProperties}
+              >{shortName(project.name)}</span>
             ))}
           </span>
-          <span className="tally-count">{projects.length}</span>
+          <span className="tally-count">
+            <CountUp to={projects.length} />
+          </span>
           <span className="tally-label">
             {label}
             <small>{note}</small>

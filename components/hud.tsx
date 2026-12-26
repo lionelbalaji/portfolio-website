@@ -10,6 +10,8 @@ export function Hud({ children }: { children: ReactNode }) {
         <circle className="hud-arc" cx="300" cy="300" r="288" pathLength="360" />
         <g className="hud-circuit">
           <path d="M108 108 62 62H-60M92 492 48 536H-110" />
+          <path className="pulse" pathLength="100" d="M108 108 62 62H-60" />
+          <path className="pulse" pathLength="100" d="M92 492 48 536H-110" />
           <circle cx="-60" cy="62" r="5" />
           <circle cx="-110" cy="536" r="5" />
         </g>

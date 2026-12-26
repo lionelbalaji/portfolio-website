@@ -6,6 +6,8 @@ import "@fontsource/chakra-petch/400.css";
 import "@fontsource/chakra-petch/500.css";
 import "@fontsource/chakra-petch/600.css";
 import "./globals.css";
+import { BootSequence } from "@/components/boot-sequence";
+import { CircuitLights } from "@/components/circuit-lights";
 import { SiteNav } from "@/components/site-nav";
 import { site } from "@/content/site";
 
@@ -19,7 +21,10 @@ export const viewport: Viewport = { themeColor: "#0c0e12", viewportFit: "cover" 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      {/* "boot" plays the start-up animation once; BootSequence removes it. */}
+      <body className="boot">
+        <CircuitLights />
+        <BootSequence />
         <a className="skip" href="#main">
           Skip to content
         </a>

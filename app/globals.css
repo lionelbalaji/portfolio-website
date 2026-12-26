@@ -321,7 +321,6 @@ a {
   margin-left: 0.3em;
   background: var(--neon);
   vertical-align: -0.1em;
-  animation: blink 1.1s steps(2, jump-none) 6;
 }
 
 @keyframes blink {
@@ -377,6 +376,11 @@ a {
   stroke: var(--purple);
   stroke-width: 3;
   stroke-dasharray: 50 70;
+}
+
+.pulse,
+.scan {
+  display: none;
 }
 
 .hud-circuit {
@@ -721,6 +725,335 @@ a.card-link {
 .record .text-link {
   display: inline-block;
   margin-top: 1rem;
+}
+
+.circuit-lights {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* The typed line may be empty for a moment, so hold its height. */
+.hero h1 .role {
+  min-height: 1.1em;
+}
+
+/*
+ * Motion. body.boot plays the start-up once per visit; everything else keeps running.
+ * The looping animations use the same delays with and without .boot, so nothing jumps
+ * when the start-up ends.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .hud svg * {
+    transform-box: view-box;
+    transform-origin: 50% 50%;
+  }
+
+  .hud-dial {
+    animation: spin 80s 1.7s linear infinite;
+  }
+
+  .hud-arc {
+    animation: spin 16s 1.8s linear infinite reverse;
+  }
+
+  .hud::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 9%;
+    border-radius: 50%;
+    box-shadow: 0 0 3.5rem rgb(95 203 226 / 0.75);
+    opacity: 0.15;
+    animation: breathe 4.5s 2s ease-in-out infinite;
+  }
+
+  .pulse {
+    display: block;
+    stroke: #e6fbff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-dasharray: 9 200;
+    filter: drop-shadow(0 0 6px var(--neon));
+    animation: run 2.6s linear infinite;
+  }
+
+  .pulse + .pulse {
+    animation-delay: -1.3s;
+  }
+
+  .hero h1 .role::after {
+    animation: blink 1.1s steps(2, jump-none) infinite;
+  }
+
+  .button.primary {
+    animation: glow 3s ease-in-out infinite;
+  }
+
+  /* A band of light crosses the project blocks and covers, one after the other. */
+  .tally-blocks span {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tally-blocks span::before,
+  .card-image::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      100deg,
+      transparent 30%,
+      color-mix(in srgb, var(--tone) 55%, transparent) 50%,
+      transparent 70%
+    );
+    pointer-events: none;
+    translate: -110% 0;
+    animation: sweep 6s calc(3s + var(--i, 0) * 0.22s) ease-in-out infinite;
+  }
+
+  .card-image {
+    overflow: hidden;
+  }
+
+  .card:nth-child(3n + 2) {
+    --i: 2;
+  }
+
+  .card:nth-child(3n) {
+    --i: 4;
+  }
+
+  /* Skills light up in turn. */
+  .skill-groups li {
+    animation: light-up 7s ease-in-out infinite;
+  }
+
+  .skill-groups li:nth-child(5n + 2) {
+    animation-delay: 1.4s;
+  }
+  .skill-groups li:nth-child(5n + 3) {
+    animation-delay: 2.8s;
+  }
+  .skill-groups li:nth-child(5n + 4) {
+    animation-delay: 4.2s;
+  }
+  .skill-groups li:nth-child(5n) {
+    animation-delay: 5.6s;
+  }
+
+  /* A scan line passes over the profile photo. */
+  .photo-frame {
+    overflow: hidden;
+  }
+
+  .photo-frame::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0.75rem 0.75rem auto;
+    height: 4rem;
+    border-bottom: 2px solid var(--neon);
+    background: linear-gradient(transparent, rgb(95 203 226 / 0.22));
+    animation: scan-photo 6s 2s ease-in-out infinite backwards;
+  }
+
+  /* Lower sections arrive as they scroll into view, where the browser supports it. */
+  @supports (animation-timeline: view()) {
+    .card,
+    .skill-groups section,
+    .record section {
+      animation: arrive-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+
+  /* Start-up */
+  .boot .scan {
+    display: block;
+    position: fixed;
+    z-index: 25;
+    inset: 0 0 auto;
+    height: 9rem;
+    background: linear-gradient(transparent, rgb(95 203 226 / 0.16) 92%, var(--neon) 99%);
+    pointer-events: none;
+    translate: 0 -10rem;
+    animation: scan 1.5s ease-in both;
+  }
+
+  .boot h1 {
+    animation: switch-on 0.4s 0.15s var(--ease) both;
+  }
+
+  .boot :is(.experience, .page-head .lead, .profile-head .lead) {
+    animation: switch-on 0.45s 1.1s var(--ease) both;
+  }
+
+  .boot :is(.hero .lead, .filters) {
+    animation: switch-on 0.45s 1.3s var(--ease) both;
+  }
+
+  .boot .actions {
+    animation: switch-on 0.45s 1.5s var(--ease) both;
+  }
+
+  .boot :is(.tally-label, .skill-strip) {
+    animation: switch-on 0.45s 2.2s var(--ease) both;
+  }
+
+  .boot .portrait {
+    animation: reveal 1.3s 0.35s var(--ease) both;
+  }
+
+  .boot .hud-dial {
+    animation:
+      dial 1.5s 0.2s var(--ease) both,
+      spin 80s 1.7s linear infinite;
+  }
+
+  .boot .hud-arc {
+    animation:
+      fade-in 0.5s 1.3s both,
+      spin 16s 1.8s linear infinite reverse;
+  }
+
+  .boot .hud-circuit {
+    animation: fade-in 0.5s 1.3s both;
+  }
+
+  .boot .tally-blocks span {
+    animation: power 0.55s calc(1.5s + var(--i) * 0.13s) both;
+  }
+
+  .boot :is(.card, .skill-groups section, .record section) {
+    animation: power 0.55s calc(1.4s + var(--i, 0) * 0.07s) both;
+    animation-timeline: auto;
+  }
+}
+
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes run {
+  from {
+    stroke-dashoffset: 9;
+  }
+  to {
+    stroke-dashoffset: -105;
+  }
+}
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 1.75rem rgb(95 203 226 / 0.6);
+  }
+}
+@keyframes sweep {
+  0%,
+  55% {
+    translate: -110% 0;
+  }
+  85%,
+  100% {
+    translate: 110% 0;
+  }
+}
+@keyframes light-up {
+  0%,
+  22%,
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+  10% {
+    color: var(--neon);
+    text-shadow: 0 0 1rem rgb(95 203 226 / 0.6);
+  }
+}
+@keyframes scan-photo {
+  0% {
+    opacity: 0;
+    translate: 0 -4rem;
+  }
+  10%,
+  50% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    translate: 0 22rem;
+  }
+}
+@keyframes arrive-up {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
+@keyframes scan {
+  to {
+    translate: 0 100vh;
+  }
+}
+@keyframes switch-on {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0);
+    filter: brightness(2.2) saturate(0);
+  }
+  to {
+    clip-path: inset(0);
+    filter: none;
+  }
+}
+@keyframes dial {
+  from {
+    opacity: 0;
+    rotate: -120deg;
+    scale: 0.8;
+  }
+}
+@keyframes power {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(2.4);
+  }
+  35% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.8);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+  }
 }
 
 /* Page transitions */
