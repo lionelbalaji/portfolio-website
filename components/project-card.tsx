@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/content/site";
-import { isPlaceholder } from "@/lib/content";
+import { isPlaceholder, shortName } from "@/lib/content";
 import { Text } from "./text";
 
 export function ProjectCard({ project }: { project: Project }) {
@@ -18,7 +18,7 @@ export function ProjectCard({ project }: { project: Project }) {
           />
         ) : kind === "company" ? (
           <span className="cover" aria-hidden="true">
-            {name.split(":")[0]}
+            {shortName(name)}
           </span>
         ) : (
           <span className="todo">Add screenshot</span>
