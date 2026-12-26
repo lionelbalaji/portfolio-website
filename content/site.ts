@@ -22,6 +22,8 @@ export type Project = {
   image: string | null;
   /** Only personal projects show a link. */
   link?: string;
+  /** Link text, if "Open project" does not fit. */
+  linkLabel?: string;
 };
 
 export type Credential = { title: string; place: string; year?: string; note?: string };
@@ -144,6 +146,7 @@ export const site = {
       stack: ["React", "Bootstrap"],
       image: "/projects/bala-foodi-neon.webp",
       link: "https://lionelbalaji.github.io/food-delivery-app-design/",
+      linkLabel: "Open prototype",
     },
     {
       id: "company-1",

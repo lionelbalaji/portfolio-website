@@ -4,7 +4,7 @@ import { isPlaceholder } from "@/lib/content";
 import { Text } from "./text";
 
 export function ProjectCard({ project }: { project: Project }) {
-  const { kind, name, company, summary, stack, image, link } = project;
+  const { kind, name, company, summary, stack, image, link, linkLabel } = project;
 
   return (
     <article className={`card ${kind}`}>
@@ -49,7 +49,8 @@ export function ProjectCard({ project }: { project: Project }) {
             </p>
           ) : (
             <a className="card-link" href={link} target="_blank" rel="noreferrer">
-              Open project<span className="sr-only">: {name} (new tab)</span>
+              {linkLabel ?? "Open project"}
+              <span className="sr-only">: {name} (new tab)</span>
             </a>
           ))}
       </div>
