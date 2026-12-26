@@ -21,7 +21,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
   return (
     <PageShell>
       <div className="page-head">
-        <h1 className="tri">Projects</h1>
+        <h1>Projects</h1>
         <p className="lead">
           {personalProjects.length} I built on my own, and {companyProjects.length} I worked on as a
           company developer.

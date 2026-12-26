@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import "@fontsource-variable/unbounded";
-import "@fontsource-variable/outfit";
+import "@fontsource-variable/orbitron";
+import "@fontsource/chakra-petch/400.css";
+import "@fontsource/chakra-petch/500.css";
+import "@fontsource/chakra-petch/600.css";
 import "./globals.css";
 import { SiteNav } from "@/components/site-nav";
 import { site } from "@/content/site";
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
   description: site.objective,
 };
 
-export const viewport: Viewport = { themeColor: "#0e0918", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#0c0e12", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

@@ -9,7 +9,7 @@ export default function SkillsPage() {
   return (
     <PageShell>
       <div className="page-head">
-        <h1 className="tri">Skills</h1>
+        <h1>Skills</h1>
         <p className="lead">What I use to build both sides of a web application.</p>
       </div>
       <div className="skill-groups">

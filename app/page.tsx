@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Hud } from "@/components/hud";
 import { PageShell } from "@/components/page-shell";
 import { Portrait } from "@/components/portrait";
 import { ProjectTally } from "@/components/project-tally";
@@ -10,7 +11,7 @@ export default function DashboardPage() {
       <section className="hero">
         <div className="hero-text">
           <h1>
-            <span className="tri">{site.name}</span>
+            <span className="name">{site.name}</span>
             <span className="role">{site.role}</span>
           </h1>
           <p className="experience">{site.experience}</p>
@@ -24,7 +25,9 @@ export default function DashboardPage() {
             </Link>
           </div>
         </div>
-        <Portrait page="dashboard" />
+        <Hud>
+          <Portrait page="dashboard" />
+        </Hud>
       </section>
 
       <section aria-label="Project count">

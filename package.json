@@ -15,8 +15,8 @@
     "placeholders": "node scripts/list-placeholders.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/outfit": "^6.0.0",
-    "@fontsource-variable/unbounded": "^6.0.0",
+    "@fontsource-variable/orbitron": "^6.0.0",
+    "@fontsource/chakra-petch": "^6.0.0",
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

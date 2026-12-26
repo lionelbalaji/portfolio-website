@@ -140,7 +140,7 @@ export const site = {
       summary:
         "A responsive food delivery prototype with product listing, cart counter, delivery steps and a recipe carousel.",
       stack: ["React", "Bootstrap"],
-      image: "/projects/bala-foodi-cover.webp",
+      image: "/projects/bala-foodi-neon.webp",
       link: "https://lionelbalaji.github.io/food-delivery-app-design/",
     },
     {

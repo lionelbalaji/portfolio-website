@@ -20,9 +20,11 @@ export default function ProfilePage() {
   return (
     <PageShell>
       <section className="profile-head">
-        <Portrait page="profile" />
+        <div className="photo-frame">
+          <Portrait page="profile" />
+        </div>
         <div>
-          <h1 className="tri">{site.name}</h1>
+          <h1>{site.name}</h1>
           <p className="lead">
             {site.role} with {site.experience}
           </p>
